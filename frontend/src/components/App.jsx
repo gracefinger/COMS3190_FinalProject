@@ -2,14 +2,39 @@ import { useState } from 'react'
 import '../App.css'
 import Artists from './Artists'
 import AddArtists from './AddArtists'
+import ConfirmInfo from './ConfirmInfo'
+import AboutUs from './AboutUs'
+import Admin from './Admin'
+import LoginSignup from './LoginSignup'
 
-function App() {
-  const [count, setCount] = useState(0)
+const App = () => {
+  const [step, setStep] = useState("confirm")
+  const [userInfo, setUserInfo] = useState({
+    id: 0, 
+    username: "", 
+    email: "", 
+    password: "", 
+    isAdmin: false, 
+    isLoggedIn: false,
+  })
+  const [artistInfo, setArtistInfo] = useState({
+    id: 0, 
+    name: "", 
+    description: "", 
+    genre: "", 
+    url: null, 
+    topSongs: ["", "", ""],
+  })
 
   return (
-    <>
-      <AddArtists />
-    </>
+    <div className="app-container">
+      {step === "login" && <LoginSignup userInfo={userInfo} setUserInfo={setUserInfo} setStep={setStep}/>}
+      {step === "artists" && <Artists setStep={setStep}/>}
+      {step === "add" && <AddArtists userInfo={userInfo} artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
+      {step === "confirm" && <ConfirmInfo artistInfo={artistInfo} setStep={setStep}/>}
+      {step === "admin" && <Admin userInfo={userInfo} setUserInfo={setUserInfo} artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
+      {step === "about" && <AboutUs setStep={setStep}/>}
+    </div>
   )
 }
 

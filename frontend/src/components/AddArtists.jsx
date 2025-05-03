@@ -123,7 +123,8 @@ const AddArtists = () => {
           <br />
           <br />
         </div>
-        <button type="submit">Add Artist</button>
+        {/* This button should take them to the confirm Artists page and send their entered data */}        
+        <button type="submit">Add Artist</button> 
       </form>
     </>
   );
