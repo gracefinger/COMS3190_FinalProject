@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { Card, Row, Col, Container } from "react-bootstrap";
 
-const Artists = () => {
+const Artists = (setStep) => {
   const [artists, setArtists] = useState([]);
   useEffect(() => {
     getArtists();

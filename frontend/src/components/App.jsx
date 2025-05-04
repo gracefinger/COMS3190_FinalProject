@@ -8,7 +8,7 @@ import Admin from './Admin'
 import LoginSignup from './LoginSignup'
 
 const App = () => {
-  const [step, setStep] = useState("confirm")
+  const [step, setStep] = useState("add")
   const [userInfo, setUserInfo] = useState({
     id: 0, 
     username: "", 
