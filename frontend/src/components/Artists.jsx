@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { Card, Row, Col, Container } from "react-bootstrap";
+import Search from "./Search";
 
-const Artists = (setStep) => {
+const Artists = ({setStep, selectedGenre, setSelectedGenre}) => {
   const [artists, setArtists] = useState([]);
   useEffect(() => {
     getArtists();
   }, []);
+
   function getArtists() {
     fetch("https://6988e72f-61ad-4091-87d7-e6b7e29f42d7.mock.pstmn.io/Artists") //mock server for now
       .then((response) => response.json())
@@ -18,13 +20,23 @@ const Artists = (setStep) => {
       });
   }
 
+  const filtered =
+    selectedGenre === "all"
+      ? artists
+      : artists.filter((artist) => artist.genre === selectedGenre);
+
+  function handleTagClick(tag) {
+    setSelectedGenre(tag);
+  }
+
   return (
     <>
       <div>
         <Container>
-          <h1>Artists</h1>
+          <h1>Artists ({filtered.length})</h1>
+          <Search onTagClick={handleTagClick} />
           <Row className="flex g-3">
-            {artists.map((artist) => (
+            {filtered.map((artist) => (
               <Col key={artist.id}>
                 <Card>
                   <Card.Img

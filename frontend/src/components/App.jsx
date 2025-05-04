@@ -6,9 +6,11 @@ import ConfirmInfo from './ConfirmInfo'
 import AboutUs from './AboutUs'
 import Admin from './Admin'
 import LoginSignup from './LoginSignup'
+import NavBar from './NavBar'
 
 const App = () => {
-  const [step, setStep] = useState("add")
+  const [step, setStep] = useState("artists");
+  const [selectedGenre, setSelectedGenre] = useState("all");
   const [userInfo, setUserInfo] = useState({
     id: 0, 
     username: "", 
@@ -16,7 +18,8 @@ const App = () => {
     password: "", 
     isAdmin: false, 
     isLoggedIn: false,
-  })
+  });
+
   const [artistInfo, setArtistInfo] = useState({
     id: 0, 
     name: "", 
@@ -24,12 +27,13 @@ const App = () => {
     genre: "", 
     url: null, 
     topSongs: ["", "", ""],
-  })
+  });
 
   return (
     <div className="app-container">
+      <NavBar />
       {step === "login" && <LoginSignup userInfo={userInfo} setUserInfo={setUserInfo} setStep={setStep}/>}
-      {step === "artists" && <Artists setStep={setStep}/>}
+      {step === "artists" && <Artists setStep={setStep} selectedGenre={selectedGenre} setSelectedGenre={setSelectedGenre}/>}
       {step === "add" && <AddArtists userInfo={userInfo} artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
       {step === "confirm" && <ConfirmInfo artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
       {step === "admin" && <Admin userInfo={userInfo} setUserInfo={setUserInfo} artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}

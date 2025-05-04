@@ -1,0 +1,1 @@
+export const Genres = ["Alternative", "Country", "Indie", "Rock"];
