@@ -29,11 +29,13 @@ const App = () => {
     topSongs: ["", "", ""],
   });
 
+  const [searchTerm, setSearchTerm] = useState("");
+
   return (
     <div className="app-container">
       <NavBar />
       {step === "login" && <LoginSignup userInfo={userInfo} setUserInfo={setUserInfo} setStep={setStep}/>}
-      {step === "artists" && <Artists setStep={setStep} selectedGenre={selectedGenre} setSelectedGenre={setSelectedGenre}/>}
+      {step === "artists" && <Artists searchTerm={searchTerm} setSearchTerm={setSearchTerm} setStep={setStep} selectedGenre={selectedGenre} setSelectedGenre={setSelectedGenre}/>}
       {step === "add" && <AddArtists userInfo={userInfo} artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
       {step === "confirm" && <ConfirmInfo artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
       {step === "admin" && <Admin userInfo={userInfo} setUserInfo={setUserInfo} artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
