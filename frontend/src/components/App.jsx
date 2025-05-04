@@ -32,7 +32,7 @@ const App = () => {
 
   return (
     <div className="app-container">
-      <NavBar />
+      <NavBar setStep={setStep}/>
       {step === "login" && <LoginSignup userInfo={userInfo} setUserInfo={setUserInfo} setStep={setStep}/>}
       {step === "artists" && <Artists searchTerm={searchTerm} setSearchTerm={setSearchTerm} setStep={setStep} selectedGenre={selectedGenre} setSelectedGenre={setSelectedGenre}/>}
       {step === "add" && <AddArtists userInfo={userInfo} artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
