@@ -31,7 +31,7 @@ const App = () => {
       {step === "login" && <LoginSignup userInfo={userInfo} setUserInfo={setUserInfo} setStep={setStep}/>}
       {step === "artists" && <Artists setStep={setStep}/>}
       {step === "add" && <AddArtists userInfo={userInfo} artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
-      {step === "confirm" && <ConfirmInfo artistInfo={artistInfo} setStep={setStep}/>}
+      {step === "confirm" && <ConfirmInfo artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
       {step === "admin" && <Admin userInfo={userInfo} setUserInfo={setUserInfo} artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
       {step === "about" && <AboutUs setStep={setStep}/>}
     </div>

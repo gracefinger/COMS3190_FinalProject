@@ -28,34 +28,6 @@ const AddArtists = ({setStep, setArtistInfo}) => {
   };
 
   const handleSubmit = async (event) => {
-    /* event.preventDefault();
-    const url = "http://127.0.0.1:8080/addArtist";
-    try {
-      const response = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-      if (!response.ok) {
-        throw new Error("Failed to add new Artist");
-      }
-      const result = await response.json();
-      console.log("Success:", result);
-      alert("Artist added successfully!");
-      setFormData({
-        id: "",
-        name: "",
-        description: "",
-        genre: "",
-        url: "",
-        topSongs: ["", "", ""],
-      });
-    } catch (error) {
-      console.error("Error:", error);
-      alert("Error adding Artist");
-    } */
     console.log({formData});
     setArtistInfo(formData);
     setStep("confirm");
@@ -63,7 +35,7 @@ const AddArtists = ({setStep, setArtistInfo}) => {
 
   return (
     <>
-      <form onSubmit={handleSubmit}>
+      <form>
       <input
           type="number"
           name="id"
@@ -144,7 +116,7 @@ const AddArtists = ({setStep, setArtistInfo}) => {
         <br />
         <br />
         {/* This button should take them to the confirm Artists page and send their entered data */}
-        <button type="submit">
+        <button type="button" onClick={handleSubmit}>
           Add Artist
         </button>
       </form>
