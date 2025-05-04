@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import '../App.css'
 import Artists from './Artists'
 import AddArtists from './AddArtists'
 import ConfirmInfo from './ConfirmInfo'
