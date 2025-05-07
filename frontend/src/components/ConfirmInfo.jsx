@@ -5,7 +5,7 @@ const ConfirmInfo = ({ artistInfo, userInfo, setStep }) => {
     console.log("adding artist...");
     event.preventDefault();
     const url =
-      "https://6988e72f-61ad-4091-87d7-e6b7e29f42d7.mock.pstmn.io/addArtist"; //mock server for now
+      "http://localhost:8080/artists"; 
     try {
       const response = await fetch(url, {
         method: "POST",
@@ -15,7 +15,7 @@ const ConfirmInfo = ({ artistInfo, userInfo, setStep }) => {
         body: JSON.stringify(artistInfo),
       });
       if (!response.ok) {
-        throw new Error("Failed to add new Robot");
+        throw new Error("Failed to add new Artist");
       }
       const result = await response.json();
       console.log("Success:", result);

@@ -10,7 +10,7 @@ const Artists = ({ setStep, selectedGenre, setSelectedGenre, searchTerm, setSear
   }, []);
 
   function getArtists() {
-    fetch("https://6988e72f-61ad-4091-87d7-e6b7e29f42d7.mock.pstmn.io/Artists") //mock server for now
+    fetch("http://localhost:8080/artists")
       .then((response) => response.json())
       .then((data) => {
         setArtists(data);

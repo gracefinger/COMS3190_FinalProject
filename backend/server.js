@@ -24,3 +24,43 @@ app.get("/artists", async (req, res) => {
     res.status(500).send({ error: 'An error occurred while fetching items.' });
     }
    });
+
+   app.post("/artists", async (req, res) => {
+    try {
+        // Validate if body contains data
+        if (!req.body || Object.keys(req.body).length === 0) {
+            const msg = "POST:Bad request: No data provided.";
+            console.log(msg);
+            return res.status(400).send({ error: msg });
+        }
+        // Check if the table exists
+        const [tableExists] = await db.query("SHOW TABLES LIKE 'artists'");
+        if (tableExists.length === 0) {
+            const msg = "POST:Table does not exist";
+            console.log(msg);
+            return res.status(404).send({ error: msg });
+        }
+        // Check if the 'product' exists
+        const itemId = req.body.id;
+        const [productExists] = await db.query("SELECT * FROM artists WHERE id = ?", [itemId]);
+        if (productExists.length > 0) {
+            // Item exists
+            const msg = "POST:Item already exists";
+            console.log(msg);
+            return res.status(409).send({ error: msg });
+        }
+        // Proceed to add new item
+        const { id, name, description, genre, url, topSongs0, topSongs1, topSongs2 } = req.body;
+        const insertSql = "INSERT INTO artists (id, name, description, genre, url, topSongs0, topSongs1, topSongs2) VALUES(?, ?, ?, ?, ?, ?, ?, ?)";
+        const insertResult = await db.query(insertSql, [id, name, description, genre, url, topSongs0, topSongs1, topSongs2]);
+        // success
+        const msg = "POST:Success in Posting MySQL" + insertResult;
+        console.log(msg);
+        return res.status(200).send({ success: msg });
+    } catch (err) {
+        // Handle any error
+        const msg = "POST: An error occurred while adding product " + err;
+        console.error(msg);
+        res.status(500).send({ error: msg });
+    }
+});
