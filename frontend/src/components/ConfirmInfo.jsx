@@ -44,7 +44,16 @@ const ConfirmInfo = ({ artistInfo, userInfo, setStep }) => {
           <strong>Image: </strong>
         </p>
         <img src={artistInfo.url} alt={artistInfo.name} height="350px" />
-        <div>
+        <p>
+          <strong>No. 1 Fav Song: </strong> {artistInfo.topSongs0}
+        </p>
+        <p>
+          <strong>No. 2 Fav Song: </strong> {artistInfo.topSongs1}
+        </p>
+        <p>
+          <strong>No. 3 Fav Song: </strong> {artistInfo.topSongs2}
+        </p>
+        {/* <div>
           <strong>Top Songs: </strong>
           {Array.isArray(artistInfo.topSongs) ? (
             <ul style={{ marginTop: "0.5rem", paddingLeft: "1.5rem" }}>
@@ -55,7 +64,7 @@ const ConfirmInfo = ({ artistInfo, userInfo, setStep }) => {
           ) : (
             <span>{artistInfo.topSongs}</span>
           )}
-        </div>
+        </div> */}
         <button onClick={handleClick}>Looks good!</button>
       </div>
     </div>

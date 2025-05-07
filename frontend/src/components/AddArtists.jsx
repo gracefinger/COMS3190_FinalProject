@@ -7,17 +7,19 @@ const AddArtists = ({setStep, setArtistInfo}) => {
     description: "",
     genre: "",
     url: "",
-    topSongs: ["", "", ""],
+    topSongs0: "",
+    topSongs1: "",
+    topSongs2: "",
   });
 
-  const handleTopSongChange = (index, e) => {
+ /*  const handleTopSongChange = (index, e) => {
     const newSongs = [...formData.topSongs];
     newSongs[index] = e.target.value;
     setFormData({
       ...formData,
       topSongs: newSongs,
     });
-  };
+  }; */
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -71,7 +73,7 @@ const AddArtists = ({setStep, setArtistInfo}) => {
           name="genre"
           value={formData.genre}
           onChange={handleChange}
-          placeholder="Genre (Alternative, Country, Indie, or Rock"
+          placeholder="Genre (Alternative, Country, Indie, or Rock)"
           required
         />
         <br />
@@ -87,9 +89,9 @@ const AddArtists = ({setStep, setArtistInfo}) => {
         <br />
         <input
           type="text"
-          name="topSongs[0]"
-          value={formData.topSongs[0]}
-          onChange={(e) => handleTopSongChange(0, e)}
+          name="topSongs0"
+          value={formData.topSongs0}
+          onChange={handleChange}
           placeholder="#1 Favorite Song by Your Artist"
           required
         />
@@ -97,9 +99,9 @@ const AddArtists = ({setStep, setArtistInfo}) => {
         <br />
         <input
           type="text"
-          name="topSongs[1]"
-          value={formData.topSongs[1]}
-          onChange={(e) => handleTopSongChange(1, e)}
+          name="topSongs1"
+          value={formData.topSongs1}
+          onChange={handleChange}
           placeholder="#2 Favorite Song by Your Artist"
           required
         />
@@ -107,9 +109,9 @@ const AddArtists = ({setStep, setArtistInfo}) => {
         <br />
         <input
           type="text"
-          name="topSongs[2]"
-          value={formData.topSongs[2]}
-          onChange={(e) => handleTopSongChange(2, e)}
+          name="topSongs2"
+          value={formData.topSongs2}
+          onChange={handleChange}
           placeholder="#3 Favorite Song by Your Artist"
           required
         />
