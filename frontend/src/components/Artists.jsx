@@ -3,7 +3,13 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import { Card, Row, Col, Container } from "react-bootstrap";
 import Search from "./Search";
 
-const Artists = ({ setStep, selectedGenre, setSelectedGenre, searchTerm, setSearchTerm }) => {
+const Artists = ({
+  setStep,
+  selectedGenre,
+  setSelectedGenre,
+  searchTerm,
+  setSearchTerm,
+}) => {
   const [artists, setArtists] = useState([]);
   useEffect(() => {
     getArtists();
@@ -22,8 +28,14 @@ const Artists = ({ setStep, selectedGenre, setSelectedGenre, searchTerm, setSear
 
   const filtered =
     selectedGenre === "all"
-      ? artists.filter((artist) => artist.name.toLowerCase().includes(searchTerm.toLowerCase()))
-      : artists.filter((artist) => artist.genre === selectedGenre && artist.name.toLowerCase().includes(searchTerm.toLowerCase()));
+      ? artists.filter((artist) =>
+          artist.name.toLowerCase().includes(searchTerm.toLowerCase())
+        )
+      : artists.filter(
+          (artist) =>
+            artist.genre === selectedGenre &&
+            artist.name.toLowerCase().includes(searchTerm.toLowerCase())
+        );
 
   function handleTagClick(tag) {
     setSelectedGenre(tag);
@@ -34,15 +46,19 @@ const Artists = ({ setStep, selectedGenre, setSelectedGenre, searchTerm, setSear
       <div>
         <Container>
           <h1>Artists ({filtered.length})</h1>
-          <Search onTagClick={handleTagClick} searchTerm={searchTerm} setSearchTerm={setSearchTerm}/>
-          <Row className="flex g-3">
+          <Search
+            onTagClick={handleTagClick}
+            searchTerm={searchTerm}
+            setSearchTerm={setSearchTerm}
+          />
+          <Row className="g-4">
             {filtered.map((artist) => (
-              <Col key={artist.id}>
-                <Card>
+              <Col key={artist.id} xs={12} sm={6} md={4} lg={3}>
+                <Card className="h-100">
                   <Card.Img
                     variant="top"
                     src={artist.url}
-                    style={{ height: "350px" }}
+                    style={{ height: "250px", objectFit: "cover" }}
                     alt={artist.name}
                   />
                   <Card.Body>
