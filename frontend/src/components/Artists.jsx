@@ -74,17 +74,9 @@ const Artists = ({
                     </Card.Text>
                     <div className="mt-2" style={{ color: "#000000" }}>
                       <strong>Top Songs: </strong>
-                      {Array.isArray(artist.topSongs) ? (
-                        <ul
-                          style={{ marginTop: "0.5rem", paddingLeft: "1.5rem" }}
-                        >
-                          {artist.topSongs.map((song, index) => (
-                            <li key={index}>{song}</li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <span>{artist.topSongs}</span>
-                      )}
+                      <p><span>{artist.topSongs0}</span><br/>
+                      <span>{artist.topSongs1}</span><br/>
+                      <span>{artist.topSongs2}</span></p>
                     </div>
                   </Card.Body>
                 </Card>
