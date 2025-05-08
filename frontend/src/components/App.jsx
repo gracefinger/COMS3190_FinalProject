@@ -37,7 +37,7 @@ const App = () => {
       {step === "login" && <LoginSignup userInfo={userInfo} setUserInfo={setUserInfo} setStep={setStep}/>}
       {step === "artists" && <Artists searchTerm={searchTerm} setSearchTerm={setSearchTerm} setStep={setStep} selectedGenre={selectedGenre} setSelectedGenre={setSelectedGenre}/>}
       {step === "add" && <AddArtists userInfo={userInfo} artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
-      {step === "confirm" && <ConfirmInfo artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
+      {step === "confirm" && <ConfirmInfo artistInfo={artistInfo} userInfo={userInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
       {step === "admin" && <Admin userInfo={userInfo} setUserInfo={setUserInfo} artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
       {step === "about" && <AboutUs setStep={setStep}/>}
     </div>
