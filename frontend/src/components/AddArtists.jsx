@@ -38,27 +38,6 @@ const AddArtists = ({ setStep, setArtistInfo }) => {
           </div>
           <div className="card-body">
             <form>
-              {/* ID Field - Disabled as it will auto-increment */}
-              {/* <div className="mb-3">
-                <label htmlFor="id" className="form-label">
-                  Artist ID
-                </label>
-                <input
-                  type="number"
-                  className="form-control"
-                  id="id"
-                  name="id"
-                  value={formData.id}
-                  onChange={handleChange}
-                  placeholder="ID will auto-increment"
-                  disabled
-                />
-                <div className="form-text">
-                  This field will auto-increment when connected to backend
-                </div>
-              </div> */}
-
-              {/* Artist Name */}
               <div className="mb-3">
                 <label htmlFor="name" className="form-label">
                   Artist Name
@@ -75,7 +54,6 @@ const AddArtists = ({ setStep, setArtistInfo }) => {
                 />
               </div>
 
-              {/* Description */}
               <div className="mb-3">
                 <label htmlFor="description" className="form-label">
                   Description
@@ -92,7 +70,6 @@ const AddArtists = ({ setStep, setArtistInfo }) => {
                 ></textarea>
               </div>
 
-              {/* Genre Dropdown */}
               <div className="mb-3">
                 <label htmlFor="genre" className="form-label">
                   Genre
@@ -113,7 +90,6 @@ const AddArtists = ({ setStep, setArtistInfo }) => {
                 </select>
               </div>
 
-              {/* Artist Image URL */}
               <div className="mb-3">
                 <label htmlFor="url" className="form-label">
                   Artist Image URL
@@ -130,7 +106,6 @@ const AddArtists = ({ setStep, setArtistInfo }) => {
                 />
               </div>
 
-              {/* Top Songs */}
               <div className="mb-3">
                 <label className="form-label">Top Songs</label>
                 <input
@@ -164,7 +139,6 @@ const AddArtists = ({ setStep, setArtistInfo }) => {
                 />
               </div>
 
-              {/* Submit Button */}
               <div className="d-grid">
                 <button
                   type="button"
