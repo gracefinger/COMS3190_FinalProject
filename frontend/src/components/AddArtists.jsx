@@ -10,7 +10,8 @@ const AddArtists = ({ setStep, setArtistInfo, userInfo }) => {
     topSongs0: "",
     topSongs1: "",
     topSongs2: "",
-    submittedBy: userInfo.username
+    submittedBy: userInfo.username,
+    adminSubmission: userInfo.isAdmin
   });
 
   const handleChange = (event) => {

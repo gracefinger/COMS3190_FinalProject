@@ -29,7 +29,8 @@ const App = () => {
     topSongs0: "",
     topSongs1: "",
     topSongs2: "",
-    submittedBy: ""
+    submittedBy: "",
+    adminSubmission: ""
   });
 
   const [searchTerm, setSearchTerm] = useState("");

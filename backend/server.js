@@ -51,9 +51,9 @@ app.get("/artists", async (req, res) => {
         }
         // Proceed to add new item
         console.log(req.body);
-        const { id, name, description, genre, url, topSongs0, topSongs1, topSongs2, submittedBy } = req.body;
-        const insertSql = "INSERT INTO artists (id, name, description, genre, url, topSongs0, topSongs1, topSongs2, submittedBy) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        const insertResult = await db.query(insertSql, [id, name, description, genre, url, topSongs0, topSongs1, topSongs2, submittedBy]);
+        const { id, name, description, genre, url, topSongs0, topSongs1, topSongs2, submittedBy, adminSubmission } = req.body;
+        const insertSql = "INSERT INTO artists (id, name, description, genre, url, topSongs0, topSongs1, topSongs2, submittedBy, adminSubmission) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        const insertResult = await db.query(insertSql, [id, name, description, genre, url, topSongs0, topSongs1, topSongs2, submittedBy, adminSubmission]);
         // success
         const msg = "POST:Success in Posting MySQL" + insertResult;
         console.log(msg);
