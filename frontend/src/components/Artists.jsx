@@ -7,6 +7,7 @@ const Artists = ({
   setStep,
   selectedGenre,
   setSelectedGenre,
+  userInfo,
   searchTerm,
   setSearchTerm,
 }) => {
@@ -78,6 +79,10 @@ const Artists = ({
                       <span>{artist.topSongs1}</span><br/>
                       <span>{artist.topSongs2}</span></p>
                     </div>
+                    <Card.Text style={{ color: "#000000" }}>
+                      <strong>Submitted By: </strong>
+                      {artist.submittedBy}
+                    </Card.Text>
                   </Card.Body>
                 </Card>
               </Col>

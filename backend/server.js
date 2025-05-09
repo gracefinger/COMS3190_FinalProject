@@ -50,16 +50,17 @@ app.get("/artists", async (req, res) => {
             return res.status(409).send({ error: msg });
         }
         // Proceed to add new item
-        const { id, name, description, genre, url, topSongs0, topSongs1, topSongs2 } = req.body;
-        const insertSql = "INSERT INTO artists (id, name, description, genre, url, topSongs0, topSongs1, topSongs2) VALUES(?, ?, ?, ?, ?, ?, ?, ?)";
-        const insertResult = await db.query(insertSql, [id, name, description, genre, url, topSongs0, topSongs1, topSongs2]);
+        console.log(req.body);
+        const { id, name, description, genre, url, topSongs0, topSongs1, topSongs2, submittedBy } = req.body;
+        const insertSql = "INSERT INTO artists (id, name, description, genre, url, topSongs0, topSongs1, topSongs2, submittedBy) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        const insertResult = await db.query(insertSql, [id, name, description, genre, url, topSongs0, topSongs1, topSongs2, submittedBy]);
         // success
         const msg = "POST:Success in Posting MySQL" + insertResult;
         console.log(msg);
         return res.status(200).send({ success: msg });
     } catch (err) {
         // Handle any error
-        const msg = "POST: An error occurred while adding product " + err;
+        const msg = "POST: An error occurred while adding artist" + err;
         console.error(msg);
         res.status(500).send({ error: msg });
     }

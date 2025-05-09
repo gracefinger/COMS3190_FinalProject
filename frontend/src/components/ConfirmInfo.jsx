@@ -2,11 +2,6 @@ import React from "react";
 
 const ConfirmInfo = ({ artistInfo, userInfo, setStep }) => {
   const handleClick = async (event) => {
-    console.log(userInfo);
-    if (!userInfo.isLoggedIn) {
-      alert("You must be logged in to add an artist.");
-      return;
-    }
     console.log("adding artist...");
     event.preventDefault();
     const url =

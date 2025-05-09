@@ -13,11 +13,11 @@ const App = () => {
   const [selectedGenre, setSelectedGenre] = useState("all");
   const [userInfo, setUserInfo] = useState({
     id: 0, 
-    username: "", 
-    email: "", 
-    password: "", 
-    isAdmin: false, 
-    isLoggedIn: false,
+    username: "gracie", 
+    email: "laidbvldjbv", 
+    password: "1234", 
+    isAdmin: true, 
+    isLoggedIn: true,
   });
 
   const [artistInfo, setArtistInfo] = useState({
@@ -26,7 +26,10 @@ const App = () => {
     description: "", 
     genre: "", 
     url: null, 
-    topSongs: ["", "", ""],
+    topSongs0: "",
+    topSongs1: "",
+    topSongs2: "",
+    submittedBy: ""
   });
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -35,7 +38,7 @@ const App = () => {
     <div className="app-container">
       <NavBar setStep={setStep}/>
       {step === "login" && <LoginSignup userInfo={userInfo} setUserInfo={setUserInfo} setStep={setStep}/>}
-      {step === "artists" && <Artists searchTerm={searchTerm} setSearchTerm={setSearchTerm} setStep={setStep} selectedGenre={selectedGenre} setSelectedGenre={setSelectedGenre}/>}
+      {step === "artists" && <Artists searchTerm={searchTerm} setSearchTerm={setSearchTerm} userInfo={userInfo} setStep={setStep} selectedGenre={selectedGenre} setSelectedGenre={setSelectedGenre}/>}
       {step === "add" && <AddArtists userInfo={userInfo} artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
       {step === "confirm" && <ConfirmInfo artistInfo={artistInfo} userInfo={userInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
       {step === "admin" && <Admin userInfo={userInfo} setUserInfo={setUserInfo} artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}

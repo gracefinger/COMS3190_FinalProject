@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-const AddArtists = ({ setStep, setArtistInfo }) => {
+const AddArtists = ({ setStep, setArtistInfo, userInfo }) => {
   const [formData, setFormData] = useState({
     id: 0,
     name: "",
@@ -10,6 +10,7 @@ const AddArtists = ({ setStep, setArtistInfo }) => {
     topSongs0: "",
     topSongs1: "",
     topSongs2: "",
+    submittedBy: userInfo.username
   });
 
   const handleChange = (event) => {
@@ -22,8 +23,12 @@ const AddArtists = ({ setStep, setArtistInfo }) => {
 
   const handleSubmit = async (event) => {
     console.log({ formData });
-    setArtistInfo(formData);
-    setStep("confirm");
+    if(userInfo.isLoggedIn){
+      setArtistInfo(formData);
+      setStep("confirm");
+    }else{
+      alert("You must be logged in to add an artist!");
+    }
   };
 
   return (
