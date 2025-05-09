@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { Card, Row, Col, Container } from "react-bootstrap";
+import { Card, Row, Col, Container, Tabs, Tab } from "react-bootstrap";
 import Search from "./Search";
 
 const Artists = ({
@@ -12,6 +12,8 @@ const Artists = ({
   setSearchTerm,
 }) => {
   const [artists, setArtists] = useState([]);
+  const [activeTab, setActiveTab] = useState("admin"); // Default to admin tab
+  
   useEffect(() => {
     getArtists();
   }, []);
@@ -27,70 +29,118 @@ const Artists = ({
       });
   }
 
-  const filtered =
-    selectedGenre === "all"
-      ? artists.filter((artist) =>
+  // Filter artists by admin vs user submissions
+  console.log(artists);
+  const adminArtists = artists.filter(artist => artist.adminSubmission == "true");
+  const userArtists = artists.filter(artist => !artist.adminSubmission == "true");
+
+  // Apply genre and search filters
+  const filterArtistsByGenreAndSearch = (artistsList) => {
+    return selectedGenre === "all"
+      ? artistsList.filter((artist) =>
           artist.name.toLowerCase().includes(searchTerm.toLowerCase())
         )
-      : artists.filter(
+      : artistsList.filter(
           (artist) =>
             artist.genre === selectedGenre &&
             artist.name.toLowerCase().includes(searchTerm.toLowerCase())
         );
+  };
+
+  const filteredAdminArtists = filterArtistsByGenreAndSearch(adminArtists);
+  const filteredUserArtists = filterArtistsByGenreAndSearch(userArtists);
 
   function handleTagClick(tag) {
     setSelectedGenre(tag);
   }
 
+  // Artist card component for reuse
+  const ArtistCard = ({ artist }) => (
+    <Col key={artist.id} xs={12} sm={6} md={4} lg={3}>
+      <Card className="h-100">
+        <Card.Img
+          variant="top"
+          src={artist.url}
+          style={{ height: "250px", objectFit: "cover" }}
+          alt={artist.name}
+        />
+        <Card.Body>
+          <Card.Title style={{ fontSize: "18px" }}>
+            {artist.name}
+          </Card.Title>
+          <Card.Text style={{ color: "#000000" }}>
+            {artist.description}
+          </Card.Text>
+          <Card.Text style={{ color: "#000000" }}>
+            <strong>Genre: </strong>
+            {artist.genre}
+          </Card.Text>
+          <div className="mt-2" style={{ color: "#000000" }}>
+            <strong>Top Songs: </strong>
+            <p>
+              <span>{artist.topSongs0}</span>
+              <br />
+              <span>{artist.topSongs1}</span>
+              <br />
+              <span>{artist.topSongs2}</span>
+            </p>
+          </div>
+          <Card.Text style={{ color: "#000000" }}>
+            <strong>Submitted By: </strong>
+            {artist.submittedBy}
+          </Card.Text>
+        </Card.Body>
+      </Card>
+    </Col>
+  );
+
   return (
-    <>
-      <div>
-        <Container>
-          <h1>Artists ({filtered.length})</h1>
-          <Search
-            onTagClick={handleTagClick}
-            searchTerm={searchTerm}
-            setSearchTerm={setSearchTerm}
-          />
+    <Container>
+      <h1>Artists Collection</h1>
+      
+      <Search
+        onTagClick={handleTagClick}
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
+      />
+      
+      <Tabs
+        activeKey={activeTab}
+        onSelect={(k) => setActiveTab(k)}
+        className="mb-4 mt-3"
+      >
+        <Tab eventKey="admin" title="Admin Favorites">
+          <h2>Admin's Favorite Artists</h2>
           <Row className="g-4">
-            {filtered.map((artist) => (
-              <Col key={artist.id} xs={12} sm={6} md={4} lg={3}>
-                <Card className="h-100">
-                  <Card.Img
-                    variant="top"
-                    src={artist.url}
-                    style={{ height: "250px", objectFit: "cover" }}
-                    alt={artist.name}
-                  />
-                  <Card.Body>
-                    <Card.Title style={{ fontSize: "18px" }}>
-                      {artist.name}
-                    </Card.Title>
-                    <Card.Text style={{ color: "#000000" }}>
-                      {artist.description}
-                    </Card.Text>
-                    <Card.Text style={{ color: "#000000" }}>
-                      <strong>Genre: </strong>
-                      {artist.genre}
-                    </Card.Text>
-                    <div className="mt-2" style={{ color: "#000000" }}>
-                      <strong>Top Songs: </strong>
-                      <p><span>{artist.topSongs0}</span><br/>
-                      <span>{artist.topSongs1}</span><br/>
-                      <span>{artist.topSongs2}</span></p>
-                    </div>
-                    <Card.Text style={{ color: "#000000" }}>
-                      <strong>Submitted By: </strong>
-                      {artist.submittedBy}
-                    </Card.Text>
-                  </Card.Body>
-                </Card>
+            {filteredAdminArtists.length > 0 ? (
+              filteredAdminArtists.map((artist) => (
+                <ArtistCard key={artist.id} artist={artist} />
+              ))
+            ) : (
+              <Col>
+                <p>No admin-submitted artists match your criteria.</p>
               </Col>
-            ))}
+            )}
           </Row>
-        </Container>
-      </div>
-    </>
+        </Tab>
+        
+        <Tab eventKey="user" title="Community Submissions">
+          <h2>User Submitted Artists</h2>
+          <Row className="g-4">
+            {filteredUserArtists.length > 0 ? (
+              filteredUserArtists.map((artist) => (
+                <ArtistCard key={artist.id} artist={artist} />
+              ))
+            ) : (
+              <Col>
+                <p>No user-submitted artists match your criteria.</p>
+              </Col>
+            )}
+          </Row>
+        </Tab>
+      </Tabs>
+    </Container>
   );
 };
+
 export default Artists;
