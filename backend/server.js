@@ -105,3 +105,30 @@ app.put("/artists/:id", async (req, res) => {
         res.status(500).send({ error: msg });
     }
 });
+
+app.delete("/artists/:id", async (req, res) => {
+    try {
+        const itemId = req.params.id;
+        // Verify if item already exists
+        console.log("DELETE ", itemId);
+        const [rows] = await db.query("SELECT * FROM artists WHERE id = ?", [itemId]);
+        if (rows.length <= 0) {
+            // Item does NOT exist
+            const msg = "DELETE:Item " + itemId + " does NOT exist";
+            console.log(msg);
+            return res.status(409).send({ error: msg });
+        }
+        // Proceed to delete it
+        const id = req.params.id;
+        await db.query("DELETE FROM artists WHERE id= ?", [id]);
+        // success
+        const msg = "Success in DELETE item :" + id;
+        console.log(msg);
+        return res.status(200).send({ success: msg });
+    } catch (err) {
+        // Handle any error
+        const msg = "DELETE: An ERROR occurred in Delete" + err;
+        console.error(msg);
+        res.status(500).send({ error: msg });
+    }
+});

@@ -68,6 +68,37 @@ const Artists = ({
     setStep("update");
   }
 
+  const handleDelete = async (artist) => {
+    if (artist.submittedBy !== userInfo.username) {
+      alert("You cannot delete another user's artist.");
+      return;
+    }
+    if (!window.confirm(`Are you sure you want to delete ${artist.name}?`)) {
+      return;
+    }
+    console.log("Deleting artist:", artist.id);
+    const url = `http://localhost:8080/artists/${artist.id}`;
+    try {
+      const response = await fetch(url, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`Failed to delete artist: ${errorText}`);
+      }
+      const result = await response.json();
+      console.log("Success:", result);
+      alert("Artist deleted successfully!");
+      getArtists();
+    } catch (error) {
+      console.error("Error:", error);
+      alert(`Error deleting artist: ${error.message}`);
+    }
+  };
+
   // Artist card component for reuse
   const ArtistCard = ({ artist }) => (
     <Col key={artist.id} xs={12} sm={6} md={4} lg={3}>
