@@ -14,11 +14,11 @@ const App = () => {
   const [selectedGenre, setSelectedGenre] = useState("all");
   const [userInfo, setUserInfo] = useState({
     id: 0, 
-    username: "gracie", 
-    email: "laidbvldjbv", 
-    password: "1234", 
-    isAdmin: true, 
-    isLoggedIn: true,
+    username: "", 
+    email: "", 
+    password: "", 
+    isAdmin: false, 
+    isLoggedIn: false,
   });
 
   const [artistInfo, setArtistInfo] = useState({
