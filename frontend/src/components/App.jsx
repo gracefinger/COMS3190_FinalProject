@@ -7,6 +7,7 @@ import AboutUs from './AboutUs'
 import Admin from './Admin'
 import LoginSignup from './LoginSignup'
 import NavBar from './NavBar'
+import UpdateArtist from './UpdateArtist';
 
 const App = () => {
   const [step, setStep] = useState("artists");
@@ -39,8 +40,9 @@ const App = () => {
     <div className="app-container">
       <NavBar setStep={setStep}/>
       {step === "login" && <LoginSignup userInfo={userInfo} setUserInfo={setUserInfo} setStep={setStep}/>}
-      {step === "artists" && <Artists searchTerm={searchTerm} setSearchTerm={setSearchTerm} userInfo={userInfo} setStep={setStep} selectedGenre={selectedGenre} setSelectedGenre={setSelectedGenre}/>}
+      {step === "artists" && <Artists searchTerm={searchTerm} setSearchTerm={setSearchTerm} artistInfo={artistInfo} setArtistInfo={setArtistInfo} userInfo={userInfo} setStep={setStep} selectedGenre={selectedGenre} setSelectedGenre={setSelectedGenre}/>}
       {step === "add" && <AddArtists userInfo={userInfo} artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
+      {step === "update" && <UpdateArtist setStep={setStep} artistInfo={artistInfo} setArtistInfo={setArtistInfo} userInfo={userInfo}/>}
       {step === "confirm" && <ConfirmInfo artistInfo={artistInfo} userInfo={userInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
       {step === "admin" && <Admin userInfo={userInfo} setUserInfo={setUserInfo} artistInfo={artistInfo} setArtistInfo={setArtistInfo} setStep={setStep}/>}
       {step === "about" && <AboutUs setStep={setStep}/>}

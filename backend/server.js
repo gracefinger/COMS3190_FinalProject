@@ -14,18 +14,18 @@ app.listen(PORT, () => {
 
 app.get("/artists", async (req, res) => {
     try {
-    const query = "SELECT * FROM artists";
-    const [result] = await db.query(query); // Execute the query and wait for the result
-    console.log("Success in Reading MySQL");
-    res.status(200).send(result); // Send the results as the response
+        const query = "SELECT * FROM artists";
+        const [result] = await db.query(query); // Execute the query and wait for the result
+        console.log("Success in Reading MySQL");
+        res.status(200).send(result); // Send the results as the response
     } catch (err) {
-    // If an error occurs, catch it and send an appropriate error response
-    console.error("Error in Reading MySQL :", err);
-    res.status(500).send({ error: 'An error occurred while fetching items.' });
+        // If an error occurs, catch it and send an appropriate error response
+        console.error("Error in Reading MySQL :", err);
+        res.status(500).send({ error: 'An error occurred while fetching items.' });
     }
-   });
+});
 
-   app.post("/artists", async (req, res) => {
+app.post("/artists", async (req, res) => {
     try {
         // Validate if body contains data
         if (!req.body || Object.keys(req.body).length === 0) {
@@ -61,6 +61,46 @@ app.get("/artists", async (req, res) => {
     } catch (err) {
         // Handle any error
         const msg = "POST: An error occurred while adding artist" + err;
+        console.error(msg);
+        res.status(500).send({ error: msg });
+    }
+});
+
+app.put("/artists/:id", async (req, res) => {
+    try {
+        // Read id from frontend and verify if item exists
+        const itemId = req.params.id;
+        const [productExists] = await db.query("SELECT * FROM artists WHERE id = ?", [itemId]);
+        if (productExists.length <= 0) {
+            // Item does NOT exist
+            const msg = "PUT:Item does NOT exist";
+            console.log(msg);
+            return res.status(409).send({ error: msg });
+        }
+        // Load body in local variables
+        const id = req.body.id;
+        const name = req.body.name;
+        const description = req.body.description;
+        const genre = req.body.genre;
+        const url = req.body.url;
+        const topSongs0 = req.body.topSongs0;
+        const topSongs1 = req.body.topSongs1;
+        const topSongs2 = req.body.topSongs2;
+        const submittedBy = req.body.submittedBy;
+        const adminSubmission = req.body.adminSubmission;
+        // all fields at once
+        // const { id, title, price, description, category, image, rating } = req.body;
+        // Update MySQL
+        console.log(topSongs2);
+        const updateSql = "UPDATE artists SET description =?, genre =?, url =?, topSongs0 =?, topSongs1 =?, topSongs2 =?, submittedBy =?, adminSubmission =? WHERE id =? ";
+        const updateResult = await db.query(updateSql, [description, genre, url, topSongs0, topSongs1, topSongs2, submittedBy, adminSubmission, id]);
+        // success
+        const msg = "Success in UPDATE item :" + updateResult;
+        console.log(msg);
+        return res.status(200).send({ success: msg });  
+    } catch (err) {
+        // Handle any error
+        const msg = "PUT: An ERROR occurred in Update" + err;
         console.error(msg);
         res.status(500).send({ error: msg });
     }

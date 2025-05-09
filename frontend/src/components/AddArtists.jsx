@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-const AddArtists = ({ setStep, setArtistInfo, userInfo }) => {
+const AddArtists = ({ setStep, artistInfo, setArtistInfo, userInfo }) => {
   const [formData, setFormData] = useState({
     id: 0,
     name: "",

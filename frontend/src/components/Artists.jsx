@@ -1,19 +1,21 @@
 import React, { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { Card, Row, Col, Container, Tabs, Tab } from "react-bootstrap";
+import { Card, Row, Col, Container, Tabs, Tab, Button } from "react-bootstrap";
 import Search from "./Search";
 
 const Artists = ({
   setStep,
   selectedGenre,
   setSelectedGenre,
+  artistInfo,
+  setArtistInfo,
   userInfo,
   searchTerm,
   setSearchTerm,
 }) => {
   const [artists, setArtists] = useState([]);
   const [activeTab, setActiveTab] = useState("admin"); // Default to admin tab
-  
+
   useEffect(() => {
     getArtists();
   }, []);
@@ -30,9 +32,12 @@ const Artists = ({
   }
 
   // Filter artists by admin vs user submissions
-  console.log(artists);
-  const adminArtists = artists.filter(artist => artist.adminSubmission == "true");
-  const userArtists = artists.filter(artist => !artist.adminSubmission == "true");
+  const adminArtists = artists.filter(
+    (artist) => artist.adminSubmission == "true"
+  );
+  const userArtists = artists.filter(
+    (artist) => !artist.adminSubmission == "true"
+  );
 
   // Apply genre and search filters
   const filterArtistsByGenreAndSearch = (artistsList) => {
@@ -54,6 +59,15 @@ const Artists = ({
     setSelectedGenre(tag);
   }
 
+  function handleUpdate(artist) {
+    if (artist.submittedBy != userInfo.username) {
+      alert("You cannot update another user's artist.");
+      return;
+    }
+    setArtistInfo(artist);
+    setStep("update");
+  }
+
   // Artist card component for reuse
   const ArtistCard = ({ artist }) => (
     <Col key={artist.id} xs={12} sm={6} md={4} lg={3}>
@@ -65,9 +79,7 @@ const Artists = ({
           alt={artist.name}
         />
         <Card.Body>
-          <Card.Title style={{ fontSize: "18px" }}>
-            {artist.name}
-          </Card.Title>
+          <Card.Title style={{ fontSize: "18px" }}>{artist.name}</Card.Title>
           <Card.Text style={{ color: "#000000" }}>
             {artist.description}
           </Card.Text>
@@ -89,6 +101,7 @@ const Artists = ({
             <strong>Submitted By: </strong>
             {artist.submittedBy}
           </Card.Text>
+          <Button onClick={() => handleUpdate(artist)}>Update Artist</Button>
         </Card.Body>
       </Card>
     </Col>
@@ -97,13 +110,13 @@ const Artists = ({
   return (
     <Container>
       <h1>Artists Collection</h1>
-      
+
       <Search
         onTagClick={handleTagClick}
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
       />
-      
+
       <Tabs
         activeKey={activeTab}
         onSelect={(k) => setActiveTab(k)}
@@ -123,7 +136,7 @@ const Artists = ({
             )}
           </Row>
         </Tab>
-        
+
         <Tab eventKey="user" title="Community Submissions">
           <h2>User Submitted Artists</h2>
           <Row className="g-4">
