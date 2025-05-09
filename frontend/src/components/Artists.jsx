@@ -101,7 +101,14 @@ const Artists = ({
             <strong>Submitted By: </strong>
             {artist.submittedBy}
           </Card.Text>
-          <Button onClick={() => handleUpdate(artist)}>Update Artist</Button>
+          <Container className="d-flex gap-2">
+            <Button className="py-3" onClick={() => handleUpdate(artist)}>
+              Update Artist
+            </Button>
+            <Button variant="danger" onClick={() => handleDelete(artist)}>
+              Delete Artist
+            </Button>
+          </Container>
         </Card.Body>
       </Card>
     </Col>
