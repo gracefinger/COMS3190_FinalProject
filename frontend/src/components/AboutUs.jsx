@@ -4,17 +4,10 @@ import GracieImage from "../assets/images/AboutUs/Gracie.jpg";
 
 const AboutUs = () => {
   return (
-    <div
-      style={{
-        fontFamily: "Arial",
-        padding: "2rem",
-        maxWidth: "900px",
-        margin: "auto",
-      }}
-    >
-      <h1 style={{ textAlign: "center" }}>About Us</h1>
+    <div className="container py-5 font-sans">
+      <h1 className="text-center mb-4">About Us</h1>
 
-      <div style={{ marginBottom: "2rem", textAlign: "center" }}>
+      <div className="text-center mb-5">
         <p>
           We are students at Iowa State University. We created this project for
           our final assignment in COM S 3190: Construction of User Interfaces.
@@ -23,44 +16,26 @@ const AboutUs = () => {
         </p>
       </div>
 
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-around",
-          marginTop: "2rem",
-        }}
-      >
+      <div className="row justify-content-center">
         {/* Caden Timmerman */}
-        <div style={{ textAlign: "center", width: "200px" }}>
-          <div style={{ marginBottom: "1rem" }}>
-            <img
-              src={CadenImage}
-              alt="Caden Timmerman"
-              style={{
-                width: "210px",
-                height: "210px",
-                objectFit: "cover",
-                marginBottom: "1rem",
-              }}
-            />
-          </div>
+        <div className="col-md-4 text-center mb-4">
+          <img
+            src={CadenImage}
+            alt="Caden Timmerman"
+            className="img-fluid rounded-circle mb-3"
+            style={{ width: "210px", height: "210px", objectFit: "cover" }}
+          />
           <h3>Caden Timmerman</h3>
         </div>
 
         {/* Gracie Finger */}
-        <div style={{ textAlign: "center", width: "200px" }}>
-          <div style={{ marginBottom: "1rem" }}>
-            <img
-              src={GracieImage}
-              alt="Person 2"
-              style={{
-                width: "210px",
-                height: "210px",
-                objectFit: "cover",
-                marginBottom: "1rem",
-              }}
-            />
-          </div>
+        <div className="col-md-4 text-center mb-4">
+          <img
+            src={GracieImage}
+            alt="Gracie Finger"
+            className="img-fluid rounded-circle mb-3"
+            style={{ width: "210px", height: "210px", objectFit: "cover" }}
+          />
           <h3>Gracie Finger</h3>
         </div>
       </div>

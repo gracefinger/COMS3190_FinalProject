@@ -1,70 +1,113 @@
-import React from "react";
+import React, { useState } from "react";
 
-const Admin = () => {
+const AdminPage = () => {
+  const [artists, setArtists] = useState([
+    { id: 1, name: "Artist One" },
+    { id: 2, name: "Artist Two" },
+    { id: 3, name: "Artist Three" },
+  ]);
+
+  const [users, setUsers] = useState([
+    { id: 1, name: "User One", isAdmin: false },
+    { id: 2, name: "User Two", isAdmin: true },
+    { id: 3, name: "User Three", isAdmin: false },
+  ]);
+
+  const removeArtist = (artistId) => {
+    setArtists(artists.filter((artist) => artist.id !== artistId));
+  };
+
+  const addArtist = (artistName) => {
+    if (artistName && !artists.some((artist) => artist.name === artistName)) {
+      const newArtist = {
+        id: artists.length + 1,
+        name: artistName,
+      };
+      setArtists([...artists, newArtist]);
+    }
+  };
+
+  const toggleAdminStatus = (userId) => {
+    setUsers(
+      users.map((user) =>
+        user.id === userId ? { ...user, isAdmin: !user.isAdmin } : user
+      )
+    );
+  };
+
   return (
-    <div style={{ fontFamily: "Arial", padding: "2rem" }}>
-      <h1>Admin Dashboard</h1>
-      <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-        <div
-          style={{
-            border: "1px solid #ccc",
-            padding: "1rem",
-            borderRadius: "8px",
-          }}
-        >
-          <h2>Manage Users</h2>
-          <p>Here you can manage user accounts, permissions, and roles.</p>
+    <div className="container py-5 font-sans">
+      <h1 className="mb-4">Admin Page</h1>
+
+      {/* Remove Artist Section */}
+      <div className="mb-5">
+        <h2>Remove Artist</h2>
+        <ul className="list-group">
+          {artists.map((artist) => (
+            <li
+              key={artist.id}
+              className="list-group-item d-flex justify-content-between align-items-center"
+            >
+              {artist.name}
+              <button
+                className="btn btn-danger btn-sm"
+                onClick={() => removeArtist(artist.id)}
+              >
+                Remove
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Add Artist Section */}
+      <div className="mb-5">
+        <h2>Add Artist</h2>
+        <div className="input-group">
+          <input
+            type="text"
+            id="artistName"
+            className="form-control"
+            placeholder="Enter artist name"
+          />
           <button
-            style={{
-              padding: "0.5rem",
-              backgroundColor: "#4CAF50",
-              color: "white",
+            className="btn btn-success"
+            onClick={() => {
+              const artistName = document.getElementById("artistName").value;
+              addArtist(artistName);
             }}
           >
-            View Users
+            Add Artist
           </button>
         </div>
-        <div
-          style={{
-            border: "1px solid #ccc",
-            padding: "1rem",
-            borderRadius: "8px",
-          }}
-        >
-          <h2>Manage Content</h2>
-          <p>Here you can manage site content, such as posts or pages.</p>
-          <button
-            style={{
-              padding: "0.5rem",
-              backgroundColor: "#2196F3",
-              color: "white",
-            }}
-          >
-            View Content
-          </button>
-        </div>
-        <div
-          style={{
-            border: "1px solid #ccc",
-            padding: "1rem",
-            borderRadius: "8px",
-          }}
-        >
-          <h2>Site Settings</h2>
-          <p>Configure site settings like theme, language, and appearance.</p>
-          <button
-            style={{
-              padding: "0.5rem",
-              backgroundColor: "#FF9800",
-              color: "white",
-            }}
-          >
-            Manage Settings
-          </button>
-        </div>
+      </div>
+
+      {/* Manage Users Section */}
+      <div>
+        <h2>Manage Users</h2>
+        <ul className="list-group">
+          {users.map((user) => (
+            <li
+              key={user.id}
+              className="list-group-item d-flex justify-content-between align-items-center"
+            >
+              <span>
+                {user.name} - {user.isAdmin ? "Admin" : "User"}
+              </span>
+              <button
+                className={`btn btn-sm ${
+                  user.isAdmin ? "btn-warning" : "btn-success"
+                }`}
+                onClick={() => toggleAdminStatus(user.id)}
+              >
+                {user.isAdmin ? "Remove Admin" : "Give Admin"}
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
 };
 
-export default Admin;
+export default AdminPage;
