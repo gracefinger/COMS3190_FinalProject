@@ -33,10 +33,10 @@ const Artists = ({
 
   // Filter artists by admin vs user submissions
   const adminArtists = artists.filter(
-    (artist) => artist.adminSubmission == "true"
+    (artist) => artist.adminSubmission == 1
   );
   const userArtists = artists.filter(
-    (artist) => !artist.adminSubmission == "true"
+    (artist) => !artist.adminSubmission == 1
   );
 
   // Apply genre and search filters

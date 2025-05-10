@@ -17,8 +17,8 @@ const App = () => {
     username: "", 
     email: "", 
     password: "", 
-    isAdmin: false, 
-    isLoggedIn: false,
+    isAdmin: 0, 
+    isLoggedIn: 0,
   });
 
   const [artistInfo, setArtistInfo] = useState({
@@ -31,7 +31,7 @@ const App = () => {
     topSongs1: "",
     topSongs2: "",
     submittedBy: "",
-    adminSubmission: ""
+    adminSubmission: 0,
   });
 
   const [searchTerm, setSearchTerm] = useState("");
