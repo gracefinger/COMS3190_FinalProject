@@ -18,7 +18,6 @@ const NavBar = ({ setStep }) => {
             <Nav.Link onClick={() => setStep("login")}>Login</Nav.Link>
             <Nav.Link onClick={() => setStep("signup")}>Sign Up</Nav.Link>
             <Nav.Link onClick={() => setStep("admin")}>Admin</Nav.Link>
-            <Nav.Link onClick={() => setStep("logout")}>Logout</Nav.Link>{" "}
             {/* New Logout Link */}
           </Nav>
         </Navbar.Collapse>

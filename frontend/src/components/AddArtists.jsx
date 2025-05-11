@@ -1,6 +1,22 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
-const AddArtists = ({ setStep, artistInfo, setArtistInfo, userInfo }) => {
+const AddArtists = ({
+  setStep,
+  artistInfo,
+  setArtistInfo,
+  userInfo: propUserInfo,
+}) => {
+  const [userInfo, setUserInfo] = useState(propUserInfo || {});
+
+  useEffect(() => {
+    if (!propUserInfo || !propUserInfo.username) {
+      const storedUser = localStorage.getItem("userInfo");
+      if (storedUser) {
+        setUserInfo(JSON.parse(storedUser));
+      }
+    }
+  }, [propUserInfo]);
+
   const [formData, setFormData] = useState({
     id: 0,
     name: "",
@@ -10,8 +26,8 @@ const AddArtists = ({ setStep, artistInfo, setArtistInfo, userInfo }) => {
     topSongs0: "",
     topSongs1: "",
     topSongs2: "",
-    submittedBy: userInfo.username,
-    adminSubmission: userInfo.isAdmin
+    submittedBy: userInfo?.username || "",
+    adminSubmission: userInfo?.isAdmin || false,
   });
 
   const handleChange = (event) => {
@@ -24,10 +40,10 @@ const AddArtists = ({ setStep, artistInfo, setArtistInfo, userInfo }) => {
 
   const handleSubmit = async (event) => {
     console.log({ formData });
-    if(userInfo.isLoggedIn){
+    if (userInfo.isLoggedIn) {
       setArtistInfo(formData);
       setStep("confirm");
-    }else{
+    } else {
       alert("You must be logged in to add an artist!");
     }
   };

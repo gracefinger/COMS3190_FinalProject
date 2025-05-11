@@ -12,6 +12,7 @@ const Artists = ({
   userInfo,
   searchTerm,
   setSearchTerm,
+  setUserInfo, // Add setUserInfo to reset user info on logout
 }) => {
   const [artists, setArtists] = useState([]);
   const [activeTab, setActiveTab] = useState("admin"); // Default to admin tab
@@ -32,12 +33,8 @@ const Artists = ({
   }
 
   // Filter artists by admin vs user submissions
-  const adminArtists = artists.filter(
-    (artist) => artist.adminSubmission == 1
-  );
-  const userArtists = artists.filter(
-    (artist) => !artist.adminSubmission == 1
-  );
+  const adminArtists = artists.filter((artist) => artist.adminSubmission === 1);
+  const userArtists = artists.filter((artist) => artist.adminSubmission !== 1);
 
   // Apply genre and search filters
   const filterArtistsByGenreAndSearch = (artistsList) => {
@@ -60,7 +57,7 @@ const Artists = ({
   }
 
   function handleUpdate(artist) {
-    if (artist.submittedBy != userInfo.username) {
+    if (artist.submittedBy !== userInfo.username) {
       alert("You cannot update another user's artist.");
       return;
     }
@@ -96,6 +93,27 @@ const Artists = ({
     } catch (error) {
       console.error("Error:", error);
       alert(`Error deleting artist: ${error.message}`);
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      // Notify the backend of the logout
+      await fetch("http://localhost:8080/logout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ username: userInfo.username }),
+      });
+
+      // Clear user info from state and localStorage
+      setUserInfo(null); // Reset user state
+      localStorage.removeItem("userInfo"); // Remove from localStorage
+      alert("Logged out successfully!");
+    } catch (err) {
+      console.error("Error during logout:", err);
+      alert("Error logging out. Please try again.");
     }
   };
 
@@ -146,7 +164,7 @@ const Artists = ({
   );
 
   return (
-    <Container>
+    <Container className="d-flex flex-column" style={{ minHeight: "100vh" }}>
       <h1>Artists Collection</h1>
 
       <Search
@@ -168,9 +186,7 @@ const Artists = ({
                 <ArtistCard key={artist.id} artist={artist} />
               ))
             ) : (
-              <Col>
-                <p>No admin-submitted artists match your criteria.</p>
-              </Col>
+              <Col>No admin-submitted artists match your criteria.</Col>
             )}
           </Row>
         </Tab>
@@ -183,13 +199,20 @@ const Artists = ({
                 <ArtistCard key={artist.id} artist={artist} />
               ))
             ) : (
-              <Col>
-                <p>No user-submitted artists match your criteria.</p>
-              </Col>
+              <Col>No user-submitted artists match your criteria.</Col>
             )}
           </Row>
         </Tab>
       </Tabs>
+
+      {/* Move logout button to the bottom */}
+      <Button
+        variant="secondary"
+        onClick={handleLogout}
+        className="mt-auto mb-4"
+      >
+        Logout
+      </Button>
     </Container>
   );
 };

@@ -13,19 +13,37 @@ const Login = () => {
       password,
     };
 
-    const response = await fetch("http://localhost:8080/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(body),
-    });
+    try {
+      const response = await fetch("http://localhost:8080/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      });
 
-    const data = await response.json();
-    if (response.ok) {
-      alert(data.success);
-    } else {
-      alert(data.error);
+      const data = await response.json();
+      if (response.ok) {
+        alert(data.success);
+
+        // Save login info to localStorage
+        localStorage.setItem(
+          "userInfo",
+          JSON.stringify({
+            username: username,
+            isLoggedIn: true,
+            isAdmin: data.isAdmin || false, // optional if your server provides it
+          })
+        );
+
+        // Redirect to the artists page
+        window.location.href = "/artists";
+      } else {
+        alert(data.error);
+      }
+    } catch (err) {
+      console.error("Login request failed:", err);
+      alert("An error occurred. Please try again.");
     }
   };
 
