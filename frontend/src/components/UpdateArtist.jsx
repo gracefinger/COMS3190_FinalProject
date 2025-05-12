@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect} from "react";
 
 const UpdateArtist = ({ setStep, artistInfo, setArtistInfo, userInfo }) => {
   const [formData, setFormData] = useState({
@@ -14,6 +14,10 @@ const UpdateArtist = ({ setStep, artistInfo, setArtistInfo, userInfo }) => {
     adminSubmission: artistInfo.adminSubmission,
   });
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   const handleChange = (event) => {
     const { name, value } = event.target;
     setFormData((prevState) => ({
@@ -22,11 +26,15 @@ const UpdateArtist = ({ setStep, artistInfo, setArtistInfo, userInfo }) => {
     }));
   };
 
+  const handleClick = () => {
+    setStep("artists");
+  };
+
   const handleSubmit = async (event) => {
     console.log("updating artist...");
     event.preventDefault();
-        
-    const url = `http://localhost:8080/artists/${formData.id}`; 
+
+    const url = `http://localhost:8080/artists/${formData.id}`;
     try {
       const response = await fetch(url, {
         method: "PUT",
@@ -35,16 +43,16 @@ const UpdateArtist = ({ setStep, artistInfo, setArtistInfo, userInfo }) => {
         },
         body: JSON.stringify(formData),
       });
-      
+
       if (!response.ok) {
         throw new Error(`Failed to update Artist: ${response.status}`);
       }
-      
+
       const result = await response.json();
       console.log("Success:", result);
-      
+
       setArtistInfo(formData);
-      
+
       alert("Artist updated successfully!");
       setStep("artists");
     } catch (error) {
@@ -166,11 +174,14 @@ const UpdateArtist = ({ setStep, artistInfo, setArtistInfo, userInfo }) => {
                 />
               </div>
 
-              <div className="d-grid">
+              <div className="d-flex justify-content-between">
                 <button
-                  type="submit"
-                  className="btn btn-primary"
+                  onClick={handleClick}
+                  className="btn btn-secondary rounded-pill px-4 py-2 ms-3"
                 >
+                  <strong>Back</strong>
+                </button>
+                <button type="submit" className="btn btn-primary px-4 py-2">
                   Update Artist Submission
                 </button>
               </div>

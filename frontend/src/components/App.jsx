@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.css";
 import Artists from "./Artists";
 import AddArtists from "./AddArtists";
@@ -15,12 +15,16 @@ const App = () => {
   const [selectedGenre, setSelectedGenre] = useState("all");
   const [userInfo, setUserInfo] = useState({
     id: 0,
-    username: "",
+    username: "gracie",
     email: "",
     password: "",
     isAdmin: 0,
     isLoggedIn: 0,
   });
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const [artistInfo, setArtistInfo] = useState({
     id: 0,

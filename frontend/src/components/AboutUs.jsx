@@ -1,8 +1,12 @@
-import React from "react";
+import { useEffect} from "react";
 import CadenImage from "../assets/images/AboutUs/Caden.png";
 import GracieImage from "../assets/images/AboutUs/Gracie.jpg";
 
 const AboutUs = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <div
       style={{

@@ -1,4 +1,4 @@
-import React from "react";
+import { useEffect } from "react";
 
 const ConfirmInfo = ({ artistInfo, userInfo, setStep }) => {
   const handleClick = async (event) => {
@@ -26,6 +26,10 @@ const ConfirmInfo = ({ artistInfo, userInfo, setStep }) => {
       alert("Error adding Artist");
     }
   };
+
+   useEffect(() => {
+      window.scrollTo(0, 0);
+    }, []);
 
   return (
     <div className="p-4 space-y-6">

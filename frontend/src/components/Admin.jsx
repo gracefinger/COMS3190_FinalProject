@@ -1,8 +1,12 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 const AdminToggle = () => {
   const [username, setUsername] = useState("");
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+        window.scrollTo(0, 0);
+      }, []);
 
   const toggleAdminStatus = async () => {
     try {

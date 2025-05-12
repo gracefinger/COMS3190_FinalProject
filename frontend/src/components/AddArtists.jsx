@@ -17,6 +17,10 @@ const AddArtists = ({
     }
   }, [propUserInfo]);
 
+  useEffect(() => {
+      window.scrollTo(0, 0);
+    }, []);
+
   const [formData, setFormData] = useState({
     id: 0,
     name: "",

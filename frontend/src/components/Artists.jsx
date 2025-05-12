@@ -19,7 +19,10 @@ const Artists = ({
 
   useEffect(() => {
     getArtists();
+    setSelectedGenre("all");
+    window.scrollTo(0, 0);
   }, []);
+
 
   function getArtists() {
     fetch("http://localhost:8080/artists")
