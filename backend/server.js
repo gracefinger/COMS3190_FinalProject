@@ -170,7 +170,7 @@ app.delete("/artists/:id", async (req, res) => {
   }
 });
 
-// Signup Route
+/* // Signup Route
 app.post("/signup", async (req, res) => {
   try {
     const { username, email, password, confirmPassword } = req.body;
@@ -202,6 +202,65 @@ app.post("/signup", async (req, res) => {
   } catch (err) {
     console.error("Signup error:", err);
     res.status(500).send({ error: "Server error during signup." });
+  }
+}); */
+
+//SIGNUP
+// Create new user
+app.post("/users", async (req, res) => {
+  try {
+    if (!req.body || Object.keys(req.body).length === 0) {
+      const msg = "POST: Bad request: No data provided.";
+      console.log(msg);
+      return res.status(400).send({ error: msg });
+    }
+
+    const [tableExists] = await db.query("SHOW TABLES LIKE 'users'");
+    if (tableExists.length === 0) {
+      const msg = "POST: Table does not exist";
+      console.log(msg);
+      return res.status(404).send({ error: msg });
+    }
+
+    const itemUsername = req.body.username;
+    const [productExists] = await db.query(
+      "SELECT * FROM users WHERE username = ?",
+      [itemUsername]
+    );
+    if (productExists.length > 0) {
+      const msg = "POST: Item already exists";
+      console.log(msg);
+      return res.status(409).send({ error: msg });
+    }
+
+    const {
+      id,
+      username,
+      email,
+      password,
+      isLoggedIn,
+      isAdmin
+    } = req.body;
+
+    const insertSql =
+      "INSERT INTO users (id, username, email, password, isLoggedIn, isAdmin) VALUES(?, ?, ?, ?, ?, ?)";
+
+    const insertResult = await db.query(insertSql, [
+      id,
+      username,
+      email,
+      password,
+      isLoggedIn,
+      isAdmin
+    ]);
+
+    const msg = "POST: Success in Posting MySQL " + insertResult;
+    console.log(msg);
+    return res.status(200).send({ success: msg });
+  } catch (err) {
+    const msg = "POST: An error occurred while adding user " + err;
+    console.error(msg);
+    res.status(500).send({ error: msg });
   }
 });
 
