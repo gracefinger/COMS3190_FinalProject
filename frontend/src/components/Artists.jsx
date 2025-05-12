@@ -202,7 +202,7 @@ const Artists = ({
                 <ArtistCard key={artist.id} artist={artist} />
               ))
             ) : (
-              <Col>No user-submitted artists match your criteria.</Col>
+              <Col>No user-submitted artists match your criteria. Add your favorites to the collection!</Col>
             )}
           </Row>
         </Tab>

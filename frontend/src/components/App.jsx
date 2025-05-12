@@ -15,7 +15,7 @@ const App = () => {
   const [selectedGenre, setSelectedGenre] = useState("all");
   const [userInfo, setUserInfo] = useState({
     id: 0,
-    username: "gracie",
+    username: "",
     email: "",
     password: "",
     isAdmin: 0,
@@ -128,13 +128,13 @@ const App = () => {
       {step === "about" && <AboutUs setStep={setStep} />}
 
       {/* Show Logout button if the user is logged in */}
-      {userInfo.isLoggedIn === 1 && (
+      {/* {userInfo.isLoggedIn === 1 && (
         <div style={{ textAlign: "center", marginTop: "20px" }}>
           <button className="btn btn-danger" onClick={handleLogout}>
             Logout
           </button>
         </div>
-      )}
+      )} */}
     </div>
   );
 };
