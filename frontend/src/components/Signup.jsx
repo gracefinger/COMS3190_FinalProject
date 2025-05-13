@@ -1,9 +1,6 @@
 import React, { useState, useEffect } from "react";
 
-const Signup = ({ setStep }) => {
-  /* const [username, setUsername] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState(""); */
+const Signup = ({ setStep, setUserInfo, userInfo }) => {
   const [confirmPassword, setConfirmPassword] = useState("");
 
   useEffect(() => {

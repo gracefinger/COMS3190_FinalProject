@@ -104,7 +104,6 @@ app.put("/artists/:id", async (req, res) => {
       console.log(msg);
       return res.status(409).send({ error: msg });
     }
-
     const {
       id,
       name,
@@ -117,10 +116,8 @@ app.put("/artists/:id", async (req, res) => {
       submittedBy,
       adminSubmission,
     } = req.body;
-
     const updateSql =
       "UPDATE artists SET description =?, genre =?, url =?, topSongs0 =?, topSongs1 =?, topSongs2 =?, submittedBy =?, adminSubmission =? WHERE id =? ";
-
     const updateResult = await db.query(updateSql, [
       description,
       genre,
@@ -132,7 +129,6 @@ app.put("/artists/:id", async (req, res) => {
       adminSubmission,
       id,
     ]);
-
     const msg = "Success in UPDATE item :" + updateResult;
     console.log(msg);
     return res.status(200).send({ success: msg });
@@ -170,42 +166,33 @@ app.delete("/artists/:id", async (req, res) => {
   }
 });
 
-/* // Signup Route
-app.post("/signup", async (req, res) => {
+// Get all users
+app.get("/users", async (req, res) => {
   try {
-    const { username, email, password, confirmPassword } = req.body;
-
-    if (!username || !email || !password || !confirmPassword) {
-      return res.status(400).send({ error: "All fields are required." });
-    }
-
-    if (password !== confirmPassword) {
-      return res.status(400).send({ error: "Passwords do not match." });
-    }
-
-    const [existingUser] = await db.query(
-      "SELECT * FROM users WHERE email = ?",
-      [email]
-    );
-
-    if (existingUser.length > 0) {
-      return res.status(409).send({ error: "User already exists." });
-    }
-
-    await db.query(
-      "INSERT INTO users (username, email, password, isLoggedIn, isAdmin) VALUES (?, ?, ?, 0, 0)",
-      [username, email, password]
-    );
-
-    console.log(`User '${username}' registered successfully.`);
-    res.status(200).send({ success: "User registered successfully." });
+    const query = "SELECT * FROM users";
+    const [result] = await db.query(query); // Execute the query and wait for the result
+    console.log("Success in Reading MySQL");
+    res.status(200).send(result); // Send the results as the response
   } catch (err) {
-    console.error("Signup error:", err);
-    res.status(500).send({ error: "Server error during signup." });
+    console.error("Error in Reading MySQL :", err);
+    res.status(500).send({ error: "An error occurred while fetching items." });
   }
-}); */
+});
 
-//SIGNUP
+// Get one user
+app.get("/users/:username", async (req, res) => {
+  try {
+    const itemUsername = req.params.username;
+    const query = "SELECT * FROM users WHERE username= ?";
+    const [result] = await db.query(query, [itemUsername]); // Execute the query and wait for the result
+    console.log("Success in Reading MySQL");
+    res.status(200).send(result); // Send the results as the response
+  } catch (err) {
+    console.error("Error in Reading MySQL :", err);
+    res.status(500).send({ error: "An error occurred while fetching items." });
+  }
+});
+
 // Create new user
 app.post("/users", async (req, res) => {
   try {
@@ -214,14 +201,12 @@ app.post("/users", async (req, res) => {
       console.log(msg);
       return res.status(400).send({ error: msg });
     }
-
     const [tableExists] = await db.query("SHOW TABLES LIKE 'users'");
     if (tableExists.length === 0) {
       const msg = "POST: Table does not exist";
       console.log(msg);
       return res.status(404).send({ error: msg });
     }
-
     const itemUsername = req.body.username;
     const [productExists] = await db.query(
       "SELECT * FROM users WHERE username = ?",
@@ -232,7 +217,6 @@ app.post("/users", async (req, res) => {
       console.log(msg);
       return res.status(409).send({ error: msg });
     }
-
     const {
       id,
       username,
@@ -241,10 +225,8 @@ app.post("/users", async (req, res) => {
       isLoggedIn,
       isAdmin
     } = req.body;
-
     const insertSql =
       "INSERT INTO users (id, username, email, password, isLoggedIn, isAdmin) VALUES(?, ?, ?, ?, ?, ?)";
-
     const insertResult = await db.query(insertSql, [
       id,
       username,
@@ -253,7 +235,6 @@ app.post("/users", async (req, res) => {
       isLoggedIn,
       isAdmin
     ]);
-
     const msg = "POST: Success in Posting MySQL " + insertResult;
     console.log(msg);
     return res.status(200).send({ success: msg });
@@ -264,32 +245,38 @@ app.post("/users", async (req, res) => {
   }
 });
 
-// Login Route
-app.post("/login", async (req, res) => {
+// Update user details
+app.put("/users/:id", async (req, res) => {
   try {
-    const { username, password } = req.body;
-
-    if (!username || !password) {
-      return res.status(400).send({ error: "Username and password required." });
-    }
-
-    const [users] = await db.query(
-      "SELECT * FROM users WHERE username = ? AND password = ?",
-      [username, password]
+    const itemId = req.params.id;
+    console.log(itemId);
+    const [productExists] = await db.query(
+      "SELECT * FROM users WHERE id = ?",
+      [itemId]
     );
-
-    if (users.length === 0) {
-      return res.status(401).send({ error: "Invalid username or password." });
+    if (productExists.length <= 0) {
+      const msg = "PUT: Item does NOT exist";
+      console.log(msg);
+      return res.status(409).send({ error: msg });
     }
+    const {
+      id,
+      isLoggedIn,
+    } = req.body;
+    const updateSql =
+      "UPDATE users SET isLoggedIn= ? WHERE id= ? ";
 
-    await db.query("UPDATE users SET isLoggedIn = 1 WHERE username = ?", [
-      username,
+    const updateResult = await db.query(updateSql, [
+      isLoggedIn,
+      id
     ]);
-
-    return res.status(200).send({ success: "Login successful!" });
+    const msg = "Success in UPDATE item :" + updateResult;
+    console.log(msg);
+    return res.status(200).send({ success: msg });
   } catch (err) {
-    console.error("Error during login:", err);
-    return res.status(500).send({ error: "An error occurred during login." });
+    const msg = "PUT: An ERROR occurred in Update " + err;
+    console.error(msg);
+    res.status(500).send({ error: msg });
   }
 });
 
