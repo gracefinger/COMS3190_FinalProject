@@ -109,10 +109,7 @@ const Artists = ({
         },
         body: JSON.stringify({ username: userInfo.username }),
       });
-
-      // Clear user info from state and localStorage
       setUserInfo(null); // Reset user state
-      localStorage.removeItem("userInfo"); // Remove from localStorage
       alert("Logged out successfully!");
     } catch (err) {
       console.error("Error during logout:", err);

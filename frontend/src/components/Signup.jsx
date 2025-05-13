@@ -48,7 +48,7 @@ const Signup = ({ setStep, setUserInfo, userInfo }) => {
     });
     const data = await response.json();
     if (response.ok) {
-      alert(data.success);
+      alert("Account Created!");
     } else {
       alert(data.error);
     }

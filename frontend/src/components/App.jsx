@@ -49,16 +49,15 @@ const App = () => {
       email: "",
       password: "",
       isAdmin: 0,
-      isLoggedIn: 0, // User is logged out
+      isLoggedIn: 0,
     });
-    setStep("login"); // Redirect to login page after logout
+    setStep("login");
   };
 
   return (
     <div className="app-container">
-      <NavBar setStep={setStep} />
+        <NavBar setStep={setStep} />
 
-      {/* Conditionally render Login or Signup components based on the current step */}
       {step === "login" && (
         <Login
           userInfo={userInfo}
@@ -126,15 +125,6 @@ const App = () => {
       )}
 
       {step === "about" && <AboutUs setStep={setStep} />}
-
-      {/* Show Logout button if the user is logged in */}
-      {/* {userInfo.isLoggedIn === 1 && (
-        <div style={{ textAlign: "center", marginTop: "20px" }}>
-          <button className="btn btn-danger" onClick={handleLogout}>
-            Logout
-          </button>
-        </div>
-      )} */}
     </div>
   );
 };
